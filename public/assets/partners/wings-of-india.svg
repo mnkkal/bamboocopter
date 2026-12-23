@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 72" fill="none">
+  <rect x="2" y="2" width="216" height="68" rx="14" fill="#111111" stroke="#FEC44F" stroke-opacity="0.35"/>
+  <circle cx="36" cy="36" r="15" stroke="#FEC44F" stroke-width="2"/>
+  <circle cx="36" cy="36" r="7" fill="#FEC44F" fill-opacity="0.25" stroke="#FEC44F" stroke-width="1.8"/>
+  <text x="68" y="34" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Wings of India</text>
+  <text x="68" y="51" fill="#FEC44F" font-family="monospace" font-size="9" font-weight="600" letter-spacing="1.2">PILOT NETWORK</text>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 72" fill="none">
+  <rect x="2" y="2" width="216" height="68" rx="14" fill="#111111" stroke="#FEC44F" stroke-opacity="0.35"/>
+  <rect x="20" y="21" width="32" height="30" rx="6" fill="#FEC44F" fill-opacity="0.14" stroke="#FEC44F" stroke-width="2"/>
+  <path d="M27 36H45M36 27V45" stroke="#FEC44F" stroke-width="2" stroke-linecap="round"/>
+  <text x="68" y="34" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Sovereign OEM</text>
+  <text x="68" y="51" fill="#FEC44F" font-family="monospace" font-size="9" font-weight="600" letter-spacing="1.2">MAKE IN INDIA</text>
+</svg>

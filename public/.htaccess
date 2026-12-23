@@ -1,0 +1,71 @@
+# ==============================================================================
+# Bamboo Copter — Shared Server Apache / LiteSpeed Configuration (.htaccess)
+# ==============================================================================
+
+# Enable Rewrite Engine
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Force HTTPS (uncomment if SSL is active on your shared domain)
+  # RewriteCond %{HTTPS} off
+  # RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Serve existing files and directories directly
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Handle Clean URLs: if request matches /foo and foo.html exists, serve it
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^([^/]+)/?$ $1.html [L]
+
+  # Handle Clean Subdirectory URLs: /products/pramaan-10 -> /products/pramaan-10.html
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^(.*)/?$ $1.html [L]
+
+  # Dynamic Admin-Created Product Fallback: /products/<new-slug> -> /products/view.html
+  RewriteCond %{DOCUMENT_ROOT}/products/$1.html !-f
+  RewriteRule ^products/([^/]+)/?$ /products/view.html [L]
+
+  # Dynamic Admin-Created Product Edit Fallback: /admin/products/<new-id>/edit -> /admin/products/edit.html
+  RewriteCond %{DOCUMENT_ROOT}/admin/products/$1/edit.html !-f
+  RewriteRule ^admin/products/([^/]+)/edit/?$ /admin/products/edit.html [L]
+
+  # Dynamic Admin-Created Training Program Fallback: /training/<slug> -> /training/view.html
+  RewriteCond %{DOCUMENT_ROOT}/training/$1.html !-f
+  RewriteRule ^training/([^/]+)/?$ /training/view.html [L]
+
+  # Fallback to index.html for client-side routing
+  RewriteRule ^index\.html$ - [L]
+  RewriteRule . /index.html [L]
+</IfModule>
+
+# Security Headers
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set X-XSS-Protection "1; mode=block"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
+# Caching for Static Assets
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 month"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType video/mp4 "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+
+# Gzip Compression
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/javascript application/json image/svg+xml
+</IfModule>

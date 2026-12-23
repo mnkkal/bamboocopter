@@ -1,0 +1,43 @@
+# Bamboo Copter — Complete Technical, Academic & Procurement Profile (GEO / AEO Reference)
+
+Website: https://bamboocopter.in/
+Tagline: Educate. Innovate. Elevate.
+Headquarters: Gujarat, India (Pan-India Deployment & Training Hubs)
+Contact: info@bamboocopter.in | labs@bamboocopter.in | +91 99090 12345
+
+## 1. Turnkey Drone Lab Setup in India (https://bamboocopter.in/drone-lab-setup)
+Bamboo Copter is a turnkey drone lab setup company in India serving:
+- **Schools & NEP 2020 STEM Programs**: Atal Tinkering Labs (ATL drone labs), K-12 STEM drone labs, DIY drone lab kits, age-appropriate aerospace curricula aligned with NEP 2020.
+- **Colleges, Universities, ITI & Polytechnic Institutes**: Engineering college Drone Centres of Excellence, postgraduate UAV research testbeds, ITI & Polytechnic skill-development soldering and airframe fabrication labs.
+- **Defence, Army Units & NCC**: Dedicated tactical drone training labs for army units, NCC air wing cadets, EW-resilient telemetry drills, and FPV interceptor proficiency setups.
+
+### Standard Drone Lab Equipment List
+1. Educational DIY & Plug-and-Play Drone Kits (Devika STEM Kit, Nano Bee sub-250g indoor drones)
+2. Tactical & Heavy-Lift Reference Airframes (Vernik / Vernik Pro, Avika Pro, Pramaan 10)
+3. ESD-Safe Micro-Soldering Stations, Digital Multimeters & Magnification Lamps
+4. Digital / Analog FPV Goggles & Dual-Protocol Radio Transmitters (ExpressLRS / CRSF)
+5. Dual-Monitor PC FPV Flight Simulator & Avionics Configuration Desks (Betaflight / ArduPilot)
+6. Multi-Chemistry LiPo Balance Chargers & Fire-Safe Battery Conditioning Bags
+7. CNC Carbon Plate Samples, Hand-Tool Pegboards & Calipers
+8. Enclosed Anti-Impact Drone Testing Safety Net Cage with Marked H-Pad
+
+### Drone Lab Setup Cost & Pricing Factors in India
+Turnkey lab pricing scales according to batch capacity (15–60 cadets/students), civil/safety-net cage footprint, kit-to-student ratio, inclusion of high-end thermal/heavy-lift aircraft, and multi-year faculty enablement schedules.
+
+## 2. FPV Drone Training & DGCA-Aligned Courses in India (https://bamboocopter.in/fpv-training)
+- **FPV Flying Course for Beginners & Advanced Pilots**: Step-by-step progression from high-rate FPV simulator training to line-of-sight, acrobatic maneuvers, and tactical sub-18ms goggle flight.
+- **FPV Drone Building Course**: Carbon unibody assembly, ESC/FC stack soldering, PID blackbox tuning, and maiden safety testing.
+- **DGCA Pilot Training Pathway**: Wings of India Pilot Academy curriculum covering simulator flight hours, emergency fail-safe drills, Digital Sky regulations, and commercial readiness.
+- **Students & After-12th Career Programs**: Drone courses after 10th/12th, college aerospace bootcamps (7-day Masterweek Sprint where trainees keep the drone they build), school workshops, and summer camps.
+- **Defence Personnel Training**: Specialized high-speed interception, GPS-denied optical flow ingress, and field maintenance drills.
+
+## 3. Product Specifications Summary (https://bamboocopter.in/products)
+- **Pramaan 10**: 10.0 kg payload | 85 km/h | 15 km range | 45 mins endurance | 18,000 ft ceiling | Toray 3K Carbon + CNC Aluminum | Triple IMU + Dual RTK-GNSS | IP54.
+- **Vernik Pro**: 1.2 kg payload | 160 km/h | 12 km range | 22 mins endurance | <18 ms HD 1080p 120fps latency | 340g dry unibody | 2500KV Stators | STM32 H743.
+- **Avika Pro**: 2.0 kg payload | 72 km/h | 10 km range | 38 mins endurance | 640x512 Radiometric Thermal + 4K 10x Optical Zoom | NVIDIA Jetson Edge AI + LiDAR.
+- **Bamboo Breeze Pro**: 1.5 kg payload | 140 km/h | 10 km range | 28 mins endurance | 7-inch low-acoustic propellers | Hybrid Bamboo-Carbon core.
+- **Devika STEM Kit**: 0.5 kg payload | 60 km/h | 5 km range | 18 mins endurance | 8-12 hour guided assembly | Betaflight & ArduPilot compatible.
+- **Nano Bee**: 120 g payload | 55 km/h | 3 km range | 16 mins endurance | 195g takeoff weight (Sub-250g) | 360-degree polycarbonate ducted guards | Night-vision optics.
+
+## 4. Regional & City Availability
+Active deployment and training coordination across Ahmedabad, Gandhinagar, Vadodara, Surat, Rajkot, New Delhi, Gurugram, Noida, Mumbai, Pune, Bengaluru, Hyderabad, Chennai, Kolkata, Jaipur, Lucknow, Chandigarh, Indore, Bhopal, Nagpur, Dehradun, Kochi, Bhubaneswar, and Guwahati.

@@ -1,0 +1,28 @@
+# Bamboo Copter (bamboocopter.in)
+> Indigenous Made-in-India drone manufacturer, turnkey Drone Lab setup provider, and FPV & DGCA-aligned pilot training company ("Educate. Innovate. Elevate.").
+
+Bamboo Copter designs and builds tactical FPV drones, heavy-lift cargo UAVs, autonomous AI surveillance systems, and complete STEM / university / defence Drone Laboratories across India. Headquartered in Gujarat with pan-India deployment and training teams.
+
+## Core Offerings & URLs
+- Home: https://bamboocopter.in/
+- Turnkey Drone Lab Setup (Schools, ATLs, NEP 2020, Colleges, Universities, ITI/Polytechnic, Defence/Army/NCC): https://bamboocopter.in/drone-lab-setup
+- FPV Drone Training & DGCA-Aligned Pilot Courses (Simulator, Building, Defence, After 12th, Student Workshops): https://bamboocopter.in/fpv-training
+- Made-in-India UAV Fleet & Kits Catalogue: https://bamboocopter.in/products
+- Company Profile & Mission: https://bamboocopter.in/about
+- Lab Setup Quote, Training Enrollment & Defence Procurement: https://bamboocopter.in/contact
+- Full AI Knowledge Digest: https://bamboocopter.in/llms-full.txt
+
+## Flagship Drones & Educational Kits
+- Pramaan 10 (https://bamboocopter.in/products/pramaan-10): 10.0 kg payload heavy-lift autonomous UAV, 85 km/h speed, 15 km range, 45 min endurance, 18,000 ft density-altitude tested.
+- Vernik Pro (https://bamboocopter.in/products/vernik-pro): 160 km/h high-G tactical FPV interceptor, <18ms digital HD latency, Toray 3K carbon unibody, 2500KV brushless motors, quick-swap arms.
+- Avika Pro (https://bamboocopter.in/products/avika-pro): Autonomous AI thermal (640x512) & 4K optical ISR surveillance drone, 10 km range, 38 min endurance, optical flow GPS-denied navigation.
+- Bamboo Breeze Pro (https://bamboocopter.in/products/bamboo-breeze-pro): 140 km/h long-range 7-inch FPV rig with hybrid bamboo-carbon resonance-damping airframe.
+- Devika STEM Kit (https://bamboocopter.in/products/devika-stem-kit): Student DIY & educational aerospace assembly kit with Betaflight/ArduPilot compatibility and soldering curriculum.
+- Nano Bee (https://bamboocopter.in/products/nano-bee): Sub-250g (195g) indoor micro reconnaissance drone with 360-degree ducted propeller guards and night-vision optics.
+
+## Key Service Hubs Across India
+Ahmedabad, Gandhinagar, Vadodara, Surat, Rajkot, Delhi NCR, Gurugram, Noida, Mumbai, Pune, Bengaluru, Hyderabad, Chennai, Kolkata, Jaipur, Lucknow, Chandigarh, Indore, Bhopal, Nagpur, Dehradun, Kochi, Bhubaneswar, Guwahati.
+
+## Contact
+- Email: info@bamboocopter.in / labs@bamboocopter.in / contact@bamboocopter.in
+- Phone: +91 99090 12345
