@@ -77,7 +77,7 @@ export const ReliabilitySection: React.FC<{ onOpenConfigurator?: () => void }> =
                   {prog.title}
                 </h3>
 
-                <p className="text-xs font-mono text-amber-700 dark:text-amber-400/90 mt-0.5 font-semibold">
+                <p className="text-xs font-sub font-medium text-amber-700 dark:text-[#FEC44F] mt-0.5">
                   {prog.subtitle}
                 </p>
 
@@ -86,7 +86,7 @@ export const ReliabilitySection: React.FC<{ onOpenConfigurator?: () => void }> =
                 </p>
 
                 {/* Compact Bullet List */}
-                <div className="mt-4 pt-3.5 border-t border-slate-200/80 dark:border-neutral-800 space-y-1.5 font-mono text-[11px]">
+                <div className="mt-4 pt-3.5 border-t border-slate-200/80 dark:border-neutral-800 space-y-1.5 font-sub font-medium text-xs">
                   {(prog.specs || []).slice(0, 3).map((spec, i) => (
                     <div key={i} className="flex items-center gap-2 text-slate-700 dark:text-neutral-200">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#FEC44F] shrink-0" />
@@ -103,7 +103,7 @@ export const ReliabilitySection: React.FC<{ onOpenConfigurator?: () => void }> =
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => sounds.playLock()}
-                  className="flex-1 py-2.5 px-4 rounded-xl font-heading text-xs font-bold uppercase tracking-wider bg-slate-900 dark:bg-[#FEC44F] text-white dark:text-black hover:bg-[#FEC44F] hover:text-black dark:hover:bg-[#fed060] transition-colors inline-flex items-center justify-center gap-1.5"
+                  className="flex-1 py-2.5 px-4 rounded-xl font-btn text-xs bg-slate-900 dark:bg-[#FEC44F] text-white dark:text-black hover:bg-[#FEC44F] hover:text-black dark:hover:bg-[#fed060] transition-colors inline-flex items-center justify-center gap-1.5"
                 >
                   <span>Program Details</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -116,7 +116,7 @@ export const ReliabilitySection: React.FC<{ onOpenConfigurator?: () => void }> =
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => sounds.playBlip(760, 0.05)}
-                    className="py-2.5 px-4 rounded-xl font-mono text-xs font-bold uppercase tracking-wider bg-white dark:bg-[#1a1a1a] border border-slate-200 dark:border-neutral-700 text-slate-800 dark:text-white hover:border-[#FEC44F] hover:text-[#be8420] dark:hover:text-[#FEC44F] transition-colors inline-flex items-center justify-center gap-1.5"
+                    className="py-2.5 px-4 rounded-xl font-btn text-xs bg-white dark:bg-[#1a1a1a] border border-slate-200 dark:border-neutral-700 text-slate-800 dark:text-white hover:border-[#FEC44F] hover:text-[#be8420] dark:hover:text-[#FEC44F] transition-colors inline-flex items-center justify-center gap-1.5"
                     title="Download Program Syllabus PDF"
                   >
                     <Download className="w-3.5 h-3.5" />

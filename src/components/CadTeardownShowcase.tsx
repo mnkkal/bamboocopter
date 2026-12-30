@@ -1,15 +1,10 @@
 import React, { useState, useRef, useEffect } from 'react';
 import {
   Play,
-  Pause,
-  RotateCcw,
-  Volume2,
-  VolumeX,
   Cpu,
   Layers,
   Activity,
   Zap,
-  Sliders,
   Sparkles,
   Camera,
   Rotate3d,
@@ -91,28 +86,19 @@ const CAD_COMPONENTS: CadComponent[] = [
   },
 ];
 
-export const CadTeardownShowcase: React.FC<{ onOpenConfigurator?: () => void }> = ({
-  onOpenConfigurator,
-}) => {
+export const CadTeardownShowcase: React.FC<{ onOpenConfigurator?: () => void }> = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [isPlaying, setIsPlaying] = useState(true);
-  const [isMuted, setIsMuted] = useState(true);
-  const [playbackRate, setPlaybackRate] = useState<number>(1.0);
   const [activeComponentIdx, setActiveComponentIdx] = useState(0);
-  const [currentTime, setCurrentTime] = useState(0);
-  const [duration, setDuration] = useState(28);
   const [viewMode, setViewMode] = useState<'video' | 'interactive3d'>('video');
 
-  // Handle Video Time Updates
+  // Ensure continuous playback & cycle highlighted component cleanly with video time
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
 
-    const handleTimeUpdate = () => {
-      setCurrentTime(video.currentTime);
-      if (video.duration) setDuration(video.duration);
+    video.play().catch(() => {});
 
-      // Auto cycle highlighted component based on video progress
+    const handleTimeUpdate = () => {
       const progress = video.currentTime / (video.duration || 28);
       const targetIdx = Math.min(
         Math.floor(progress * CAD_COMPONENTS.length),
@@ -124,50 +110,6 @@ export const CadTeardownShowcase: React.FC<{ onOpenConfigurator?: () => void }> 
     video.addEventListener('timeupdate', handleTimeUpdate);
     return () => video.removeEventListener('timeupdate', handleTimeUpdate);
   }, []);
-
-  const togglePlay = () => {
-    sounds.playBlip(700, 0.04);
-    if (!videoRef.current) return;
-    if (isPlaying) {
-      videoRef.current.pause();
-      setIsPlaying(false);
-    } else {
-      videoRef.current.play();
-      setIsPlaying(true);
-    }
-  };
-
-  const toggleMute = () => {
-    sounds.playBlip(600, 0.04);
-    if (!videoRef.current) return;
-    videoRef.current.muted = !isMuted;
-    setIsMuted(!isMuted);
-  };
-
-  const handleSpeedChange = (rate: number) => {
-    sounds.playBlip(750, 0.04);
-    if (!videoRef.current) return;
-    videoRef.current.playbackRate = rate;
-    setPlaybackRate(rate);
-  };
-
-  const handleSeek = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const seekTime = parseFloat(e.target.value);
-    if (videoRef.current) {
-      videoRef.current.currentTime = seekTime;
-      setCurrentTime(seekTime);
-    }
-  };
-
-  const handleSelectComponent = (idx: number) => {
-    sounds.playLock();
-    setActiveComponentIdx(idx);
-    if (videoRef.current && videoRef.current.duration) {
-      const targetTime = (idx / CAD_COMPONENTS.length) * videoRef.current.duration;
-      videoRef.current.currentTime = targetTime;
-      setCurrentTime(targetTime);
-    }
-  };
 
   const activeComp = CAD_COMPONENTS[activeComponentIdx];
   const CompIcon = activeComp.icon;
@@ -242,98 +184,17 @@ export const CadTeardownShowcase: React.FC<{ onOpenConfigurator?: () => void }> 
           <div className="relative max-w-4xl mx-auto rounded-2xl overflow-hidden bg-black border border-slate-800 shadow-2xl group">
             {viewMode === 'video' ? (
               <>
-                <div className="relative aspect-video max-h-[420px] w-full overflow-hidden bg-black flex items-center justify-center">
+                <div className="relative aspect-video max-h-[460px] w-full overflow-hidden bg-black flex items-center justify-center">
                   <video
                     ref={videoRef}
                     src="/assets/drone-cad-animation.mp4"
                     poster="/assets/drone-cad-poster.jpg"
                     loop
                     autoPlay
-                    muted={isMuted}
+                    muted
                     playsInline
                     className="w-full h-full object-cover filter contrast-105"
                   />
-
-                  {/* Central Pause Overlay on hover */}
-                  <button
-                    onClick={togglePlay}
-                    className="absolute inset-0 z-10 flex items-center justify-center bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
-                    aria-label={isPlaying ? 'Pause video' : 'Play video'}
-                  >
-                    <div className="w-16 h-16 rounded-full bg-slate-900/90 text-white border border-amber-500/80 flex items-center justify-center shadow-xl backdrop-blur-md hover:scale-110 transition-transform">
-                      {isPlaying ? <Pause className="w-6 h-6" /> : <Play className="w-6 h-6 ml-1 text-amber-400" />}
-                    </div>
-                  </button>
-                </div>
-
-                {/* Integrated Player Control Deck */}
-                <div className="p-4 sm:p-5 bg-[#0a0a0a] border-t border-neutral-800 flex flex-col gap-3 font-mono text-xs select-none">
-                  <div className="flex items-center gap-3">
-                    <span className="text-[10px] text-slate-400 min-w-8">
-                      {Math.floor(currentTime)}s
-                    </span>
-                    <input
-                      type="range"
-                      min="0"
-                      max={duration || 28}
-                      step="0.1"
-                      value={currentTime}
-                      onChange={handleSeek}
-                      className="flex-1 h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-amber-500"
-                    />
-                    <span className="text-[10px] text-slate-400 min-w-8 text-right">
-                      {Math.floor(duration)}s
-                    </span>
-                  </div>
-
-                  <div className="flex items-center justify-between gap-4">
-                    <div className="flex items-center gap-2">
-                      <button
-                        onClick={togglePlay}
-                        className="p-2 rounded-xl bg-slate-800 text-white hover:bg-amber-500 hover:text-black transition-colors cursor-pointer"
-                        title={isPlaying ? 'Pause' : 'Play'}
-                      >
-                        {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
-                      </button>
-
-                      <button
-                        onClick={() => {
-                          if (videoRef.current) {
-                            videoRef.current.currentTime = 0;
-                            setCurrentTime(0);
-                          }
-                        }}
-                        className="p-2 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 transition-colors cursor-pointer"
-                        title="Rewind"
-                      >
-                        <RotateCcw className="w-4 h-4" />
-                      </button>
-
-                      <button
-                        onClick={toggleMute}
-                        className="p-2 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 transition-colors cursor-pointer"
-                        title={isMuted ? 'Unmute' : 'Mute'}
-                      >
-                        {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4 text-amber-400" />}
-                      </button>
-                    </div>
-
-                    <div className="flex items-center gap-1 bg-black p-1 rounded-xl border border-neutral-800">
-                      {[0.5, 1.0, 1.5].map((rate) => (
-                        <button
-                          key={rate}
-                          onClick={() => handleSpeedChange(rate)}
-                          className={`px-2.5 py-1 rounded-lg text-[10px] font-bold cursor-pointer transition-colors ${
-                            playbackRate === rate
-                              ? 'bg-amber-500 text-black shadow-xs'
-                              : 'text-slate-400 hover:text-white'
-                          }`}
-                        >
-                          {rate}x
-                        </button>
-                      ))}
-                    </div>
-                  </div>
                 </div>
               </>
             ) : (

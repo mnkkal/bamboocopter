@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, Compass } from 'lucide-react';
 import { Product } from '@/lib/types';
-import { getClientProductBySlug, getClientPublishedProducts } from '@/lib/data/products';
+import { getClientProductBySlug, getClientPublishedProducts, hydrateProductsFromPhpApi } from '@/lib/data/products';
 import { ProductDetailView } from '@/components/ProductDetailView';
 
 function resolveSlugFromLocation(): string {
@@ -43,6 +43,7 @@ export default function DynamicProductViewerPage() {
     };
 
     syncProduct();
+    hydrateProductsFromPhpApi();
     window.addEventListener('bc-products-updated', syncProduct);
     window.addEventListener('storage', syncProduct);
     return () => {

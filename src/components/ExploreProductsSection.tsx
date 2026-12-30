@@ -122,7 +122,7 @@ export const ExploreProductsSection: React.FC<ExploreProductsProps> = ({ onSelec
         {/* Centered Header: Plug & Play Drones */}
         <div className="text-center max-w-2xl mx-auto mb-12">
           <ScrollReveal variant="fade-up" duration={0.65}>
-            <span className="text-xs font-mono uppercase tracking-widest text-amber-700 dark:text-amber-400 font-bold block mb-2">
+            <span className="text-xs font-sub font-medium uppercase tracking-widest text-amber-700 dark:text-[#FEC44F] block mb-2">
               READY TO FLY FLEET
             </span>
             <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white font-heading tracking-tight">
@@ -222,7 +222,7 @@ export const ExploreProductsSection: React.FC<ExploreProductsProps> = ({ onSelec
                         href={pdpHref}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-1 py-3 px-3 rounded-xl font-heading text-xs font-bold uppercase tracking-wider bg-slate-900 dark:bg-amber-500 text-white dark:text-black hover:bg-amber-500 hover:text-black dark:hover:bg-amber-400 transition-colors shadow-sm text-center inline-flex items-center justify-center gap-1.5"
+                        className="flex-1 py-3 px-3 rounded-xl font-btn text-xs bg-slate-900 dark:bg-amber-500 text-white dark:text-black hover:bg-amber-500 hover:text-black dark:hover:bg-amber-400 transition-colors shadow-sm text-center inline-flex items-center justify-center gap-1.5"
                       >
                         <span>View Specs</span>
                         <ArrowUpRight className="w-3.5 h-3.5" />
@@ -233,7 +233,7 @@ export const ExploreProductsSection: React.FC<ExploreProductsProps> = ({ onSelec
                           sounds.playLock();
                           onSelectProduct(drone.name);
                         }}
-                        className="py-3 px-3.5 rounded-xl font-heading text-xs font-bold uppercase tracking-wider bg-slate-100 dark:bg-[#1a1a1a] border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:border-amber-400 hover:text-amber-600 dark:hover:text-amber-400 transition-colors cursor-pointer"
+                        className="py-3 px-3.5 rounded-xl font-btn text-xs bg-slate-100 dark:bg-[#1a1a1a] border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:border-amber-400 hover:text-amber-600 dark:hover:text-amber-400 transition-colors cursor-pointer"
                       >
                         Quotation
                       </button>

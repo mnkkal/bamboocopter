@@ -3,7 +3,7 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import { Product, Category } from '@/lib/types';
-import { getClientPublishedProducts, getClientCategories, getProductHref } from '@/lib/data/products';
+import { getClientPublishedProducts, getClientCategories, getProductHref, hydrateProductsFromPhpApi } from '@/lib/data/products';
 import { ArrowRight, ArrowUpRight, Search, Gauge, Radio, Clock, ShieldCheck, Sparkles, Filter } from 'lucide-react';
 import { ConfiguratorModal } from './ConfiguratorModal';
 
@@ -31,6 +31,7 @@ export function ProductCatalogView({
       setLiveCategories(getClientCategories());
     };
     syncFromAdmin();
+    hydrateProductsFromPhpApi();
     window.addEventListener('bc-products-updated', syncFromAdmin);
     window.addEventListener('bc-categories-updated', syncFromAdmin);
     window.addEventListener('storage', syncFromAdmin);

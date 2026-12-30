@@ -6,6 +6,8 @@ import {
   TrainingProgramItem,
   TestimonialEntry,
   TeamMemberEntry,
+  TeamGroupEntry,
+  QuotationSettings,
 } from '../types';
 
 export const CMS_STORAGE_KEY = 'bc_cms_site_v2';
@@ -281,6 +283,58 @@ export const DEFAULT_TEAM: TeamMemberEntry[] = [
   },
 ];
 
+export const DEFAULT_TEAM_GROUPS: TeamGroupEntry[] = [
+  {
+    id: 'tg-avionics',
+    name: 'Avionics & CAD Engineering',
+    department: 'R&D / Airframes',
+    headcount: '8 Engineers',
+    description:
+      'Fusion 360 structural optimization, STM32 H7 flight stacks, ArduPilot/Betaflight PID tuning, and RF link resilience.',
+    highlights: ['Toray 3K Carbon Structures', 'Sub-18ms HD Telemetry', 'Custom Payload Mounts'],
+  },
+  {
+    id: 'tg-flight',
+    name: 'Flight Ops & RPAS Instructors',
+    department: 'Academy / Defense',
+    headcount: '6 Instructors',
+    description:
+      'DGCA-certified Remote Pilot Instructors conducting Acro FPV drills, simulator training, and operational field sorties.',
+    highlights: ['DGCA RPC Pathways', 'High-G FPV Mastery', 'Himalayan Field Trials'],
+  },
+  {
+    id: 'tg-labs',
+    name: 'Drone Lab & STEM Team',
+    department: 'Institutional Labs',
+    headcount: '7 Specialists',
+    description:
+      'Turnkey lab commissioning for schools, ATLs, engineering universities, faculty enablement, and NEP 2020 curriculum kits.',
+    highlights: ['50+ Labs Installed', 'ESD Build Workstations', 'Annual STEM Kits'],
+  },
+  {
+    id: 'tg-mfg',
+    name: 'Composites & QA Fabrication',
+    department: 'Make in India OEM',
+    headcount: '9 Technicians',
+    description:
+      'CNC carbon milling, precision soldiering, automated thrust-stand burn-in testing, and environmental IP validation.',
+    highlights: ['100% QC Thrust Tested', 'Modular Quick-Swap Arms', 'Gujarat Assembly Line'],
+  },
+];
+
+export const DEFAULT_QUOTATION_SETTINGS: QuotationSettings = {
+  whatsapp_enabled: true,
+  whatsapp_number: '919909012345',
+  whatsapp_api_url: '',
+  whatsapp_api_token: '',
+  whatsapp_greeting: '*BAMBOO COPTER - BASIC QUOTATION REQUEST*',
+  email_enabled: true,
+  admin_email: 'info@bamboocopter.in',
+  from_email: 'noreply@bamboocopter.in',
+  email_subject_prefix: 'Bamboo Copter Quotation',
+  faqs: [],
+};
+
 export const DEFAULT_CMS_CONFIG: SiteCmsConfig = {
   heroSlides: DEFAULT_HERO_SLIDES,
   partners: DEFAULT_PARTNERS,
@@ -288,6 +342,8 @@ export const DEFAULT_CMS_CONFIG: SiteCmsConfig = {
   trainingPrograms: DEFAULT_TRAINING_PROGRAMS,
   testimonials: DEFAULT_TESTIMONIALS,
   team: DEFAULT_TEAM,
+  teamGroups: DEFAULT_TEAM_GROUPS,
+  quotationSettings: DEFAULT_QUOTATION_SETTINGS,
 };
 
 export function getClientCmsConfig(): SiteCmsConfig {
@@ -323,9 +379,72 @@ export function getClientCmsConfig(): SiteCmsConfig {
         Array.isArray(parsed.team) && parsed.team.length > 0
           ? parsed.team
           : DEFAULT_TEAM,
+      teamGroups:
+        Array.isArray(parsed.teamGroups) && parsed.teamGroups.length > 0
+          ? parsed.teamGroups
+          : DEFAULT_TEAM_GROUPS,
+      quotationSettings: parsed.quotationSettings
+        ? { ...DEFAULT_QUOTATION_SETTINGS, ...parsed.quotationSettings }
+        : DEFAULT_QUOTATION_SETTINGS,
     };
   } catch {
     return DEFAULT_CMS_CONFIG;
+  }
+}
+
+export async function hydrateCmsFromPhpApi(): Promise<SiteCmsConfig | null> {
+  if (typeof window === 'undefined') return null;
+  try {
+    const resp = await fetch('/api/cms.php', {
+      method: 'GET',
+      headers: { Accept: 'application/json' },
+      cache: 'no-store',
+    });
+    if (!resp.ok) return null;
+    const contentType = resp.headers.get('content-type') || '';
+    if (!contentType.includes('application/json')) return null;
+    const json = (await resp.json()) as { success?: boolean; data?: Partial<SiteCmsConfig> };
+    if (!json.success || !json.data) return null;
+
+    const merged: SiteCmsConfig = {
+      heroSlides:
+        Array.isArray(json.data.heroSlides) && json.data.heroSlides.length > 0
+          ? json.data.heroSlides
+          : DEFAULT_HERO_SLIDES,
+      partners:
+        Array.isArray(json.data.partners) && json.data.partners.length > 0
+          ? json.data.partners
+          : DEFAULT_PARTNERS,
+      gallery:
+        Array.isArray(json.data.gallery) && json.data.gallery.length > 0
+          ? json.data.gallery
+          : DEFAULT_GALLERY,
+      trainingPrograms:
+        Array.isArray(json.data.trainingPrograms) && json.data.trainingPrograms.length > 0
+          ? json.data.trainingPrograms
+          : DEFAULT_TRAINING_PROGRAMS,
+      testimonials:
+        Array.isArray(json.data.testimonials) && json.data.testimonials.length > 0
+          ? json.data.testimonials
+          : DEFAULT_TESTIMONIALS,
+      team:
+        Array.isArray(json.data.team) && json.data.team.length > 0
+          ? json.data.team
+          : DEFAULT_TEAM,
+      teamGroups:
+        Array.isArray(json.data.teamGroups) && json.data.teamGroups.length > 0
+          ? json.data.teamGroups
+          : DEFAULT_TEAM_GROUPS,
+      quotationSettings: json.data.quotationSettings
+        ? { ...DEFAULT_QUOTATION_SETTINGS, ...json.data.quotationSettings }
+        : DEFAULT_QUOTATION_SETTINGS,
+    };
+
+    window.localStorage.setItem(CMS_STORAGE_KEY, JSON.stringify(merged));
+    window.dispatchEvent(new CustomEvent(CMS_UPDATED_EVENT));
+    return merged;
+  } catch {
+    return null;
   }
 }
 

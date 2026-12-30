@@ -1,8 +1,6 @@
-import { createClient as createServerClient } from '../supabase/server';
 import { Product, Category, Enquiry } from '../types';
 import { SEED_CATEGORIES, SEED_PRODUCTS } from './seedData';
 
-// Fallback in-memory copy for offline/local development when Supabase is not connected
 let localProducts = [...SEED_PRODUCTS];
 let localCategories = [...SEED_CATEGORIES];
 let localEnquiries: Enquiry[] = [
@@ -22,189 +20,78 @@ let localEnquiries: Enquiry[] = [
     status: 'new',
     created_at: new Date(Date.now() - 3600000 * 4).toISOString(),
   },
-  {
-    id: 'enq-002',
-    reference_no: 'BC-ENQ-2026-6420',
-    product_name: 'Vernik Pro',
-    name: 'Rajesh Singhania',
-    email: 'rajesh@aerodefense.in',
-    phone: '+91 99090 98765',
-    organization: 'AeroSurveillance Systems',
-    mission: 'Perimeter Defense & Ingress',
-    camera: '1080p 120fps Low-Latency Digital HD',
-    battery: 'High-Discharge 6S 4500mAh',
-    radio_link: '900MHz Dual Diversity',
-    message: 'Looking to acquire an evaluation batch of 10 Vernik Pro airframes for counter-UAS drills.',
-    status: 'in_review',
-    created_at: new Date(Date.now() - 86400000).toISOString(),
-  },
 ];
 
-// Helper to check if Supabase is actually configured
-function isSupabaseConfigured(): boolean {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  return Boolean(url && key && !url.includes('placeholder'));
-}
-
-// 1. Get published products (Public)
+// 1. Get published products (Build-time / SSR seed snapshot)
 export async function getPublishedProducts(categorySlug?: string): Promise<Product[]> {
-  if (!isSupabaseConfigured()) {
-    let result = localProducts.filter((p) => p.status === 'published' && !p.archived_at);
-    if (categorySlug && categorySlug !== 'all') {
-      const cat = localCategories.find((c) => c.slug === categorySlug);
-      if (cat) {
-        result = result.filter((p) => p.category_id === cat.id);
-      }
+  let result = localProducts.filter((p) => p.status === 'published' && !p.archived_at);
+  if (categorySlug && categorySlug !== 'all') {
+    const cat = localCategories.find((c) => c.slug === categorySlug);
+    if (cat) {
+      result = result.filter((p) => p.category_id === cat.id);
     }
-    return result.sort((a, b) => a.sort_order - b.sort_order);
   }
-
-  try {
-    const supabase = await createServerClient();
-    let query = supabase
-      .from('products')
-      .select('*, categories(*)')
-      .eq('status', 'published')
-      .is('archived_at', null)
-      .order('sort_order', { ascending: true });
-
-    if (categorySlug && categorySlug !== 'all') {
-      const { data: catData } = await supabase.from('categories').select('id').eq('slug', categorySlug).single();
-      if (catData) {
-        query = query.eq('category_id', catData.id);
-      }
-    }
-
-    const { data, error } = await query;
-    if (error || !data || data.length === 0) {
-      console.warn('Supabase query returned empty/error, using seed fallback:', error?.message);
-      return localProducts.filter((p) => p.status === 'published' && !p.archived_at);
-    }
-
-    return data as unknown as Product[];
-  } catch (err) {
-    console.error('getPublishedProducts error:', err);
-    return localProducts.filter((p) => p.status === 'published' && !p.archived_at);
-  }
+  return result.sort((a, b) => a.sort_order - b.sort_order);
 }
 
-// 2. Get product by slug (Public)
+// 2. Get product by slug (Build-time / SSR seed snapshot)
 export async function getProductBySlug(slug: string): Promise<Product | null> {
-  if (!isSupabaseConfigured()) {
-    const prod = localProducts.find((p) => p.slug === slug && p.status === 'published' && !p.archived_at);
-    if (!prod) return null;
-    const cat = localCategories.find((c) => c.id === prod.category_id);
-    return { ...prod, category: cat };
-  }
-
-  try {
-    const supabase = await createServerClient();
-    const { data, error } = await supabase
-      .from('products')
-      .select('*, categories(*)')
-      .eq('slug', slug)
-      .eq('status', 'published')
-      .is('archived_at', null)
-      .single();
-
-    if (error || !data) {
-      const prod = localProducts.find((p) => p.slug === slug && p.status === 'published' && !p.archived_at);
-      if (!prod) return null;
-      const cat = localCategories.find((c) => c.id === prod.category_id);
-      return { ...prod, category: cat };
-    }
-
-    return data as unknown as Product;
-  } catch (err) {
-    console.error('getProductBySlug error:', err);
-    const prod = localProducts.find((p) => p.slug === slug && p.status === 'published' && !p.archived_at);
-    return prod || null;
-  }
+  const prod = localProducts.find((p) => p.slug === slug && p.status === 'published' && !p.archived_at);
+  if (!prod) return null;
+  const cat = localCategories.find((c) => c.id === prod.category_id);
+  return { ...prod, category: cat };
 }
 
-// 3. Get all categories (Public & Admin)
+// 3. Get all categories (Build-time / SSR seed snapshot)
 export async function getCategories(): Promise<Category[]> {
-  if (!isSupabaseConfigured()) {
-    return [...localCategories].sort((a, b) => a.sort_order - b.sort_order);
-  }
-
-  try {
-    const supabase = await createServerClient();
-    const { data, error } = await supabase.from('categories').select('*').order('sort_order', { ascending: true });
-    if (error || !data || data.length === 0) {
-      return [...localCategories];
-    }
-    return data as Category[];
-  } catch (err) {
-    console.error('getCategories error:', err);
-    return [...localCategories];
-  }
+  return [...localCategories].sort((a, b) => a.sort_order - b.sort_order);
 }
 
-// 4. Get all products for admin (Admin)
+// 4. Get all products for admin
 export async function getAllProductsAdmin(): Promise<Product[]> {
-  if (!isSupabaseConfigured()) {
-    return [...localProducts].sort((a, b) => a.sort_order - b.sort_order);
-  }
-
-  try {
-    const supabase = await createServerClient();
-    const { data, error } = await supabase
-      .from('products')
-      .select('*, categories(*)')
-      .order('sort_order', { ascending: true });
-
-    if (error || !data || data.length === 0) {
-      return [...localProducts];
-    }
-    return data as unknown as Product[];
-  } catch (err) {
-    console.error('getAllProductsAdmin error:', err);
-    return [...localProducts];
-  }
+  return [...localProducts].sort((a, b) => a.sort_order - b.sort_order);
 }
 
-// 5. Get product by ID for admin (Admin)
+// 5. Get product by ID for admin
 export async function getProductByIdAdmin(id: string): Promise<Product | null> {
-  if (!isSupabaseConfigured()) {
-    const prod = localProducts.find((p) => p.id === id);
-    return prod || null;
-  }
-
-  try {
-    const supabase = await createServerClient();
-    const { data, error } = await supabase.from('products').select('*, categories(*)').eq('id', id).single();
-    if (error || !data) {
-      return localProducts.find((p) => p.id === id) || null;
-    }
-    return data as unknown as Product;
-  } catch (err) {
-    console.error('getProductByIdAdmin error:', err);
-    return localProducts.find((p) => p.id === id) || null;
-  }
+  return localProducts.find((p) => p.id === id) || null;
 }
 
-// 6. Get all enquiries for admin (Admin)
+// 6. Get all enquiries for admin
 export async function getEnquiriesAdmin(): Promise<Enquiry[]> {
-  if (!isSupabaseConfigured()) {
-    return [...localEnquiries].sort((a, b) => new Date(b.created_at || '').getTime() - new Date(a.created_at || '').getTime());
-  }
+  return [...localEnquiries].sort(
+    (a, b) => new Date(b.created_at || '').getTime() - new Date(a.created_at || '').getTime()
+  );
+}
 
+// Hydrate live products & categories from PHP + MySQL API (/api/products.php & /api/categories.php)
+export async function hydrateProductsFromPhpApi(): Promise<void> {
+  if (typeof window === 'undefined') return;
   try {
-    const supabase = await createServerClient();
-    const { data, error } = await supabase
-      .from('enquiries')
-      .select('*')
-      .order('created_at', { ascending: false });
+    const [prodResp, catResp] = await Promise.all([
+      fetch('/api/products.php', { headers: { Accept: 'application/json' }, cache: 'no-store' }),
+      fetch('/api/categories.php', { headers: { Accept: 'application/json' }, cache: 'no-store' }),
+    ]);
 
-    if (error || !data || data.length === 0) {
-      return [...localEnquiries];
+    if (prodResp.ok && (prodResp.headers.get('content-type') || '').includes('application/json')) {
+      const pJson = (await prodResp.json()) as { success?: boolean; products?: Product[] };
+      if (pJson.success && Array.isArray(pJson.products) && pJson.products.length > 0) {
+        localProducts = pJson.products;
+        window.localStorage.setItem('bc_products_v1', JSON.stringify(pJson.products));
+        window.dispatchEvent(new CustomEvent('bc-products-updated'));
+      }
     }
-    return data as Enquiry[];
-  } catch (err) {
-    console.error('getEnquiriesAdmin error:', err);
-    return [...localEnquiries];
+
+    if (catResp.ok && (catResp.headers.get('content-type') || '').includes('application/json')) {
+      const cJson = (await catResp.json()) as { success?: boolean; categories?: Category[] };
+      if (cJson.success && Array.isArray(cJson.categories) && cJson.categories.length > 0) {
+        localCategories = cJson.categories;
+        window.localStorage.setItem('bc_categories_v1', JSON.stringify(cJson.categories));
+        window.dispatchEvent(new CustomEvent('bc-categories-updated'));
+      }
+    }
+  } catch {
+    // Graceful fallback when running standalone static dev without Apache/PHP
   }
 }
 

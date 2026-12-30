@@ -101,7 +101,7 @@ export const HeroExperience: React.FC<HeroExperienceProps> = ({
                         sounds.playLock();
                         if (onOpenConfigurator) onOpenConfigurator(activeSlide.heading);
                       }}
-                      className="group relative inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-heading text-xs sm:text-sm font-bold uppercase tracking-wider bg-slate-900 text-white dark:bg-[#FEC44F] dark:text-black hover:bg-[#FEC44F] hover:text-black dark:hover:bg-[#fed060] transition-all duration-200 shadow-md cursor-pointer"
+                      className="group relative inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-btn text-xs sm:text-sm bg-slate-900 text-white dark:bg-[#FEC44F] dark:text-black hover:bg-[#FEC44F] hover:text-black dark:hover:bg-[#fed060] transition-all duration-200 shadow-md cursor-pointer"
                     >
                       <span>{activeSlide.buttonLabel}</span>
                       <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -110,7 +110,7 @@ export const HeroExperience: React.FC<HeroExperienceProps> = ({
                     <Link
                       href={activeSlide.buttonHref || '/products'}
                       onClick={() => sounds.playLock()}
-                      className="group relative inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-heading text-xs sm:text-sm font-bold uppercase tracking-wider bg-slate-900 text-white dark:bg-[#FEC44F] dark:text-black hover:bg-[#FEC44F] hover:text-black dark:hover:bg-[#fed060] transition-all duration-200 shadow-md"
+                      className="group relative inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-btn text-xs sm:text-sm bg-slate-900 text-white dark:bg-[#FEC44F] dark:text-black hover:bg-[#FEC44F] hover:text-black dark:hover:bg-[#fed060] transition-all duration-200 shadow-md"
                     >
                       <span>{activeSlide.buttonLabel}</span>
                       <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />

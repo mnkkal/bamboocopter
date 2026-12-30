@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Power, Compass } from 'lucide-react';
 import { sounds } from '../utils/soundEffects';
@@ -11,9 +11,19 @@ export const CockpitSimulator: React.FC = () => {
   const [pitch, setPitch] = useState(0);
   const [roll, setRoll] = useState(0);
   const [heading, setHeading] = useState(142);
-  const [targetLocked] = useState(true);
 
   const containerRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const vid = videoRef.current;
+    if (!vid) return;
+    if (isArmed) {
+      vid.play().catch(() => {});
+    } else {
+      vid.pause();
+    }
+  }, [isArmed]);
 
   // Mouse tilt tracking
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -29,12 +39,15 @@ export const CockpitSimulator: React.FC = () => {
   };
 
   const toggleArm = () => {
-    if (!isArmed) {
+    const nextArmed = !isArmed;
+    if (nextArmed) {
       sounds.playThrottle();
+      videoRef.current?.play().catch(() => {});
     } else {
       sounds.playBlip(400, 0.08);
+      videoRef.current?.pause();
     }
-    setIsArmed(!isArmed);
+    setIsArmed(nextArmed);
   };
 
   const changeMode = (mode: 'STAB' | 'SPORT' | 'ACRO') => {
@@ -78,14 +91,15 @@ export const CockpitSimulator: React.FC = () => {
             onMouseMove={handleMouseMove}
             className="relative w-full h-[540px] sm:h-[620px] rounded-3xl overflow-hidden bg-black border border-slate-300 dark:border-slate-800 shadow-xl select-none cursor-crosshair"
           >
-          {/* Background Live Flight Simulation Video Layer */}
+          {/* Background Live Flight Simulation Video Layer (Controlled by ARM / DISARM) */}
           <video
-            src="/assets/office-visit.mp4"
-            poster="/assets/office-visit-poster.jpg"
-            autoPlay
+            ref={videoRef}
+            src="/assets/trainee-sim.mp4"
+            poster="/assets/trainee-sim-poster.jpg"
             loop
             muted
             playsInline
+            preload="metadata"
             className={`absolute inset-0 w-full h-full object-cover transition-all duration-500 pointer-events-none ${
               isArmed ? 'opacity-85 contrast-110' : 'opacity-45 grayscale-[30%]'
             }`}
@@ -95,6 +109,11 @@ export const CockpitSimulator: React.FC = () => {
                 : 'scale(1.03)',
             }}
           />
+          {!isArmed && (
+            <div className="pointer-events-none absolute top-20 left-1/2 -translate-x-1/2 z-20 px-4 py-1.5 rounded-full bg-black/80 border border-[#FEC44F]/50 text-[#FEC44F] text-[11px] font-mono uppercase tracking-widest">
+              SIMULATION PAUSED — CLICK ARM MOTORS TO FLY
+            </div>
+          )}
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/55 via-black/25 to-black/70" />
 
           {/* Animated Ground Horizon Grid */}
@@ -127,7 +146,7 @@ export const CockpitSimulator: React.FC = () => {
             </div>
           </div>
 
-          {/* FPV Crosshair Reticle & Targeting Lock */}
+          {/* FPV Crosshair Reticle */}
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
             {/* Reticle */}
             <div className="relative">
@@ -139,26 +158,6 @@ export const CockpitSimulator: React.FC = () => {
               <div className="absolute top-0 left-1/2 w-0.5 h-3 bg-white/80 -translate-y-full -translate-x-1/2" />
               <div className="absolute bottom-0 left-1/2 w-0.5 h-3 bg-white/80 translate-y-full -translate-x-1/2" />
             </div>
-
-            {/* Simulated Target Tracking Box */}
-            {isArmed && targetLocked && (
-              <motion.div
-                animate={{
-                  x: [40, 60, 30, 40],
-                  y: [-30, -50, -20, -30],
-                }}
-                transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-                className="absolute w-28 h-28 border-2 border-red-600/80 border-dashed rounded-lg p-1.5 flex flex-col justify-between font-mono text-[9px] text-red-700 bg-red-50/20"
-              >
-                <div className="flex justify-between items-center bg-red-100/80 px-1 rounded">
-                  <span className="font-bold">TARGET LOCK</span>
-                  <span className="w-1.5 h-1.5 bg-red-600 rounded-full animate-ping" />
-                </div>
-                <div className="text-right text-[8px] text-slate-800 font-bold">
-                  DIST: 380m // ELEV: +14m
-                </div>
-              </motion.div>
-            )}
           </div>
 
           {/* TOP OSD BAR */}

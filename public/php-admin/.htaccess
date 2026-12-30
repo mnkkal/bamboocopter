@@ -1,0 +1,4 @@
+# Block direct web access to internal PHP helper includes
+<FilesMatch "^_.*\.php$">
+  Require all denied
+</FilesMatch>

@@ -49,23 +49,25 @@ export const StrategicPartnersSection: React.FC = () => {
           {stripItems.map((partner, idx) => (
             <div
               key={`${partner.id}-${idx}`}
-              className="group flex items-center justify-center rounded-2xl bg-white border border-slate-200 dark:border-neutral-800 hover:border-[#FEC44F] transition-all shrink-0 px-5 py-3 shadow-sm w-[195px] h-[88px]"
+              className="group flex items-center justify-center rounded-2xl bg-white border border-slate-200 dark:border-neutral-800 hover:border-[#FEC44F] transition-all shrink-0 p-2.5 shadow-sm w-[136px] h-[136px] sm:w-[152px] sm:h-[152px]"
               title={partner.name}
             >
               {partner.logo_url ? (
-                <img
-                  src={partner.logo_url}
-                  alt={partner.name}
-                  className="max-h-[62px] max-w-[160px] w-auto object-contain group-hover:scale-105 transition-transform duration-300"
-                  loading="lazy"
-                />
+                <div className="w-full h-full flex items-center justify-center overflow-hidden rounded-xl bg-white">
+                  <img
+                    src={partner.logo_url}
+                    alt={partner.name}
+                    className="w-full h-full object-contain contrast-[1.06] group-hover:scale-105 transition-transform duration-300"
+                    loading="lazy"
+                  />
+                </div>
               ) : (
-                <div className="text-center">
-                  <div className="font-heading text-sm font-bold text-slate-900 whitespace-nowrap">
+                <div className="text-center px-2">
+                  <div className="font-heading text-sm font-semibold text-slate-900">
                     {partner.name}
                   </div>
                   {partner.subtitle && (
-                    <div className="text-[10px] font-mono text-amber-700 uppercase">
+                    <div className="text-[11px] font-sub font-medium text-amber-700 uppercase mt-0.5">
                       {partner.subtitle}
                     </div>
                   )}

@@ -1,0 +1,4 @@
+# Protect local DB credentials and config backups from direct HTTP reads
+<FilesMatch "^(config\.local\.php|config\.php)$">
+  Require all denied
+</FilesMatch>

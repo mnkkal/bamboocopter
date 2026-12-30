@@ -85,21 +85,16 @@ export const StatsMarquee: React.FC = () => {
         </div>
       </div>
 
-      {/* Video-Card Testimonials Carousel (Matches Reference Mockup) */}
+      {/* Video-Card Testimonials Carousel */}
       <div className="py-20 sm:py-24 bg-[#000000] text-white border-t border-neutral-800">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          {/* Eyebrow with Horizontal Flanking Rules */}
-          <div className="flex items-center justify-center gap-4 mb-3">
-            <span className="h-[1px] w-12 sm:w-16 bg-neutral-700" />
-            <span className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.26em] text-[#FEC44F] font-bold">
+          <div className="flex items-center justify-center gap-4 mb-2">
+            <span className="h-[1px] w-10 sm:w-16 bg-neutral-700" />
+            <h2 className="text-3xl sm:text-5xl font-bold text-white font-heading uppercase tracking-[-0.02em]">
               TESTIMONIALS
-            </span>
-            <span className="h-[1px] w-12 sm:w-16 bg-neutral-700" />
+            </h2>
+            <span className="h-[1px] w-10 sm:w-16 bg-neutral-700" />
           </div>
-
-          <h2 className="text-2xl sm:text-4xl font-extrabold text-white font-heading tracking-tight leading-snug max-w-2xl mx-auto">
-            Here&apos;s what educators, leaders, and other notable voices have to say about our work
-          </h2>
 
           {/* 3-Card Stage: Dimmed Side Cards + Center Gold-Bordered Active Video Card */}
           <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">

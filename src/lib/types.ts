@@ -167,6 +167,35 @@ export interface TeamMemberEntry {
   linkedin_url?: string;
 }
 
+export interface TeamGroupEntry {
+  id: string;
+  name: string;
+  department: string;
+  headcount: string;
+  description: string;
+  highlights: string[];
+}
+
+export interface QuotationFaqItem {
+  id: string;
+  question: string;
+  answer: string;
+  sort_order?: number;
+}
+
+export interface QuotationSettings {
+  whatsapp_enabled: boolean;
+  whatsapp_number: string;
+  whatsapp_api_url?: string;
+  whatsapp_api_token?: string;
+  whatsapp_greeting?: string;
+  email_enabled: boolean;
+  admin_email: string;
+  from_email?: string;
+  email_subject_prefix?: string;
+  faqs: QuotationFaqItem[];
+}
+
 export interface SiteCmsConfig {
   heroSlides: HeroSlideConfig[];
   partners: PartnerLogoItem[];
@@ -174,4 +203,6 @@ export interface SiteCmsConfig {
   trainingPrograms: TrainingProgramItem[];
   testimonials: TestimonialEntry[];
   team?: TeamMemberEntry[];
+  teamGroups?: TeamGroupEntry[];
+  quotationSettings?: QuotationSettings;
 }

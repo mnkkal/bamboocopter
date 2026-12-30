@@ -1,6 +1,8 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { hydrateCmsFromPhpApi } from '@/lib/data/cms';
+import { hydrateProductsFromPhpApi } from '@/lib/data/products';
 import { HeroExperience } from '@/components/HeroExperience';
 import { OurSolutionsSection } from '@/components/OurSolutionsSection';
 import { StrategicPartnersSection } from '@/components/StrategicPartnersSection';
@@ -19,6 +21,11 @@ import { MASTER_AEO_FAQS, buildFaqSchema } from '@/lib/seo/schema';
 export default function HomePage() {
   const [configuratorOpen, setConfiguratorOpen] = useState(false);
   const [selectedDrone, setSelectedDrone] = useState('Pramaan 10');
+
+  useEffect(() => {
+    hydrateCmsFromPhpApi();
+    hydrateProductsFromPhpApi();
+  }, []);
 
   const handleOpenConfigurator = (droneName?: string) => {
     if (droneName) setSelectedDrone(droneName);

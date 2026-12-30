@@ -162,8 +162,8 @@ export const ConfiguratorModal: React.FC<ConfiguratorModalProps> = ({
             <form onSubmit={handleSubmit} className="space-y-6">
               {/* Option 1: Base Platform */}
               <div>
-                <label className="block text-xs font-mono uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-2 font-bold">
-                  1. Select Base Airframe Platform:
+                <label className="block text-xs font-sub font-semibold tracking-wide text-slate-700 dark:text-slate-200 mb-2">
+                  1. Select Base Airframe Platform
                 </label>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                   {['Pramaan 10', 'Vernik Pro', 'Avika Pro', 'Bamboo Breeze Pro', 'Devika STEM Kit', 'Nano Bee'].map(
@@ -172,10 +172,10 @@ export const ConfiguratorModal: React.FC<ConfiguratorModalProps> = ({
                         type="button"
                         key={p}
                         onClick={() => handleOptionChange(setPlatform, p)}
-                        className={`p-3 rounded-xl text-left border font-mono text-xs transition-all cursor-pointer ${
+                        className={`p-3 rounded-xl text-left border font-body text-xs transition-all cursor-pointer ${
                           platform === p
-                            ? 'bg-amber-50 dark:bg-amber-950/60 border-amber-500 text-amber-900 dark:text-amber-200 font-bold shadow-xs'
-                            : 'bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-300'
+                            ? 'bg-amber-50 dark:bg-amber-950/60 border-amber-500 text-amber-900 dark:text-amber-200 font-semibold shadow-xs'
+                            : 'bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-300 font-medium'
                         }`}
                       >
                         <div className="flex items-center justify-between">
@@ -190,8 +190,8 @@ export const ConfiguratorModal: React.FC<ConfiguratorModalProps> = ({
 
               {/* Option 2: Primary Mission */}
               <div>
-                <label className="block text-xs font-mono uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-2 font-bold">
-                  2. Operational Mission Vector:
+                <label className="block text-xs font-sub font-semibold tracking-wide text-slate-700 dark:text-slate-200 mb-2">
+                  2. Operational Mission Vector
                 </label>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                   {[
@@ -204,10 +204,10 @@ export const ConfiguratorModal: React.FC<ConfiguratorModalProps> = ({
                       type="button"
                       key={m}
                       onClick={() => handleOptionChange(setMission, m)}
-                      className={`p-2.5 rounded-xl text-left border font-mono text-xs transition-all cursor-pointer ${
+                      className={`p-2.5 rounded-xl text-left border font-body text-xs transition-all cursor-pointer ${
                         mission === m
-                          ? 'bg-amber-50 dark:bg-amber-950/60 border-amber-500 text-amber-900 dark:text-amber-200 font-bold shadow-xs'
-                          : 'bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-300'
+                          ? 'bg-amber-50 dark:bg-amber-950/60 border-amber-500 text-amber-900 dark:text-amber-200 font-semibold shadow-xs'
+                          : 'bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-300 font-medium'
                       }`}
                     >
                       <div className="flex items-center justify-between">
@@ -221,8 +221,8 @@ export const ConfiguratorModal: React.FC<ConfiguratorModalProps> = ({
 
               {/* Option 3: Sensor Payload */}
               <div>
-                <label className="block text-xs font-mono uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-2 font-bold">
-                  3. Optical / Thermal Sensor Payload:
+                <label className="block text-xs font-sub font-semibold tracking-wide text-slate-700 dark:text-slate-200 mb-2">
+                  3. Optical / Thermal Sensor Payload
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                   {[
@@ -234,10 +234,10 @@ export const ConfiguratorModal: React.FC<ConfiguratorModalProps> = ({
                       type="button"
                       key={c}
                       onClick={() => handleOptionChange(setCamera, c)}
-                      className={`p-2.5 rounded-xl text-left border font-mono text-xs transition-all cursor-pointer ${
+                      className={`p-2.5 rounded-xl text-left border font-body text-xs transition-all cursor-pointer ${
                         camera === c
-                          ? 'bg-amber-50 dark:bg-amber-950/60 border-amber-500 text-amber-900 dark:text-amber-200 font-bold shadow-xs'
-                          : 'bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-300'
+                          ? 'bg-amber-50 dark:bg-amber-950/60 border-amber-500 text-amber-900 dark:text-amber-200 font-semibold shadow-xs'
+                          : 'bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-300 font-medium'
                       }`}
                     >
                       <div className="flex items-center justify-between">
@@ -252,13 +252,13 @@ export const ConfiguratorModal: React.FC<ConfiguratorModalProps> = ({
               {/* Option 4: Battery & Link */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-mono uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-2 font-bold">
-                    4. Power / Battery Pack:
+                  <label className="block text-xs font-sub font-semibold tracking-wide text-slate-700 dark:text-slate-200 mb-2">
+                    4. Power / Battery Pack
                   </label>
                   <select
                     value={battery}
                     onChange={(e) => setBattery(e.target.value)}
-                    className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-2.5 text-xs text-slate-900 dark:text-slate-100 font-mono focus:border-amber-500 focus:outline-none"
+                    className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-slate-100 font-body focus:border-amber-500 focus:outline-none"
                   >
                     <option>Extended Range 6S 10000mAh</option>
                     <option>High-Discharge 6S 4500mAh 100C</option>
@@ -268,13 +268,13 @@ export const ConfiguratorModal: React.FC<ConfiguratorModalProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-2 font-bold">
-                    5. Radio Control & Telemetry:
+                  <label className="block text-xs font-sub font-semibold tracking-wide text-slate-700 dark:text-slate-200 mb-2">
+                    5. Radio Control &amp; Telemetry
                   </label>
                   <select
                     value={radioLink}
                     onChange={(e) => setRadioLink(e.target.value)}
-                    className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-2.5 text-xs text-slate-900 dark:text-slate-100 font-mono focus:border-amber-500 focus:outline-none"
+                    className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-slate-100 font-body focus:border-amber-500 focus:outline-none"
                   >
                     <option>Encrypted 900MHz Long Range (FHSS)</option>
                     <option>AES-256 Military Encrypted Link</option>
@@ -286,12 +286,12 @@ export const ConfiguratorModal: React.FC<ConfiguratorModalProps> = ({
 
               {/* Contact Information */}
               <div className="pt-4 border-t border-slate-200 dark:border-slate-800">
-                <span className="block text-xs font-mono uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-3 font-bold">
-                  Officer / Engineer Contact Information:
+                <span className="block text-xs font-sub font-semibold tracking-wide text-slate-700 dark:text-slate-200 mb-3">
+                  Officer / Engineer Contact Information
                 </span>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-xs">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 font-body text-sm">
                   <div>
-                    <label className="block text-[11px] text-slate-500 mb-1">Full Name *</label>
+                    <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Full Name *</label>
                     <input
                       type="text"
                       required
@@ -302,7 +302,7 @@ export const ConfiguratorModal: React.FC<ConfiguratorModalProps> = ({
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] text-slate-500 mb-1">Official Email *</label>
+                    <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Official Email *</label>
                     <input
                       type="email"
                       required
@@ -313,7 +313,7 @@ export const ConfiguratorModal: React.FC<ConfiguratorModalProps> = ({
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] text-slate-500 mb-1">Phone Number *</label>
+                    <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Phone Number *</label>
                     <input
                       type="tel"
                       required
@@ -324,7 +324,7 @@ export const ConfiguratorModal: React.FC<ConfiguratorModalProps> = ({
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] text-slate-500 mb-1">Organization / Base</label>
+                    <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Organization / Base</label>
                     <input
                       type="text"
                       value={formData.organization}
@@ -341,7 +341,7 @@ export const ConfiguratorModal: React.FC<ConfiguratorModalProps> = ({
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-4 rounded-xl font-heading text-xs font-bold uppercase tracking-wider bg-slate-900 dark:bg-amber-500 text-white dark:text-black hover:bg-amber-500 dark:hover:bg-amber-400 hover:text-black transition-colors shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                  className="w-full py-4 rounded-xl font-btn text-xs bg-slate-900 dark:bg-amber-500 text-white dark:text-black hover:bg-amber-500 dark:hover:bg-amber-400 hover:text-black transition-colors shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                 >
                   {isSubmitting ? (
                     <>
